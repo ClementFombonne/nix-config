@@ -13,6 +13,9 @@
       ripgrep
       tealdeer
       unzip
+      zoxide
+      yazi
+      jj
     ];
 
     environment.shellAliases = {

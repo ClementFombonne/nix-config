@@ -1,10 +1,5 @@
 { self, ... }: {
   flake.nixosModules.development = { pkgs, ... }: {
-    # Java requires system-level enablement to correctly link /usr/bin/java and set JAVA_HOME
-    programs.java = {
-      enable = true;
-      package = pkgs.jdk;
-    };
 
     home-manager.users.clement.imports = [ self.homeModules.development ];
   };
@@ -39,10 +34,6 @@
       # Lua
       lua-language-server
       stylua
-
-      # Java Build Tools
-      maven
-      gradle
     ];
   };
 }

@@ -4,12 +4,11 @@
       baseHomeManager
       orionConfiguration
       profile-desktop
+      profile-development
       intel-cpu
       intel-gpu
       nix-ld
 
-      ghostty
-      neovim
       steam
       obsidian
       onlyoffice

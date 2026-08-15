@@ -6,6 +6,7 @@
       bluetooth
       network
       hyprland
+      ghostty
       zen-browser
       media-utils
       proton-tools

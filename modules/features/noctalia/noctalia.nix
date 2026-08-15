@@ -35,6 +35,6 @@
   };
 
   flake.homeModules.noctalia = { ... }: {
-    xdg.configFile."noctalia/config.toml".source = ./config.toml;
+    # xdg.configFile."noctalia/config.toml".source = ./config.toml;
   };
 }

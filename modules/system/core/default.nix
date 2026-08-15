@@ -44,5 +44,15 @@
       unzip
       python3
     ];
+    programs.git = {
+      enable = true;
+      config = {
+        init = {
+          defaultBranch = "main";
+        };
+        user.name = "Clément Fombonne";
+        user.email = "clement.fombonne@proton.me";
+      };
+    };
   };
 }

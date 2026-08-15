@@ -3,6 +3,7 @@
     imports = with self.nixosModules; [
       neovim
       development
+      herdr
     ];
   };
 }

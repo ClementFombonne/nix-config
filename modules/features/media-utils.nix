@@ -3,7 +3,6 @@
     environment.systemPackages = with pkgs; [
       ffmpeg
       swayimg
-      wf-recorder
     ];
   };
 }
