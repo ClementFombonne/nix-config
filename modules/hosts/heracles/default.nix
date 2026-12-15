@@ -6,6 +6,7 @@
       heraclesConfiguration
       profile-desktop
       profile-development
+      profile-local-ai
       plasma
       amd-cpu
       nvidia-gpu

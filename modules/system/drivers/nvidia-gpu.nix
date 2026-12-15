@@ -27,6 +27,12 @@
       open = true;
 
       nvidiaSettings = true;
+      nvidiaPersistenced = true;
+
+      moduleParams.nvidia = {
+        NVreg_UsePageAttributeTable = 1;
+      };
+
       package = config.boot.kernelPackages.nvidiaPackages.stable;
     };
   };
