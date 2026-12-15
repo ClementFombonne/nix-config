@@ -23,16 +23,29 @@
           y = 0;
           scale = 1.0;
           transform = 1;
+          workspaces = [
+            6
+            7
+            8
+            9
+          ];
         }
         {
           name = "DP-3";
           width = 2560;
           height = 1440;
-          refreshRate = 144.00;
+          refreshRate = 165.00;
           x = 1080;
           y = 0;
           scale = 1.0;
           primary = true;
+          workspaces = [
+            1
+            2
+            3
+            4
+            5
+          ];
         }
       ];
     };

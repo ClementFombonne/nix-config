@@ -41,7 +41,50 @@
         })
       '';
 
-      monitorConfigText = lib.concatStringsSep "\n" (map generateLuaMonitor monitors);
+      generateLuaWorkspaces =
+        m:
+        lib.concatStringsSep "\n" (
+          lib.imap0 (
+            i: ws:
+            ''
+              hl.workspace_rule({
+                workspace = "${toString ws}",
+                monitor = "${m.name}",${lib.optionalString (i == 0) "\n  default = true,"}
+                persistent = true
+              })
+            ''
+          ) (m.workspaces or [ ])
+        );
+
+      workspaceConfigText = lib.concatStringsSep "\n" (
+        lib.filter (s: s != "") (map generateLuaWorkspaces monitors)
+      );
+
+      primaryMonitor = lib.findFirst (m: m.primary or false) null monitors;
+
+      primaryCursorConfigText = lib.optionalString (primaryMonitor != null) ''
+        hl.config({
+          cursor = {
+            default_monitor = "${primaryMonitor.name}",
+          },
+        })
+      '';
+
+      fallbackMonitorText = ''
+        hl.monitor({
+          output = "",
+          mode = "preferred",
+          position = "auto",
+          scale = "auto"
+        })
+      '';
+
+      monitorConfigText = lib.concatStringsSep "\n" (
+        (map generateLuaMonitor monitors)
+        ++ [ fallbackMonitorText ]
+        ++ lib.optional (primaryCursorConfigText != "") primaryCursorConfigText
+        ++ lib.optional (workspaceConfigText != "") workspaceConfigText
+      );
     in
     {
       home.packages = [ pkgs.hyprshot ];
