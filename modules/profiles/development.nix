@@ -4,6 +4,7 @@
       neovim
       development
       herdr
+      antigravity
     ];
   };
 }
