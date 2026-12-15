@@ -1,8 +1,8 @@
-{ self, inputs, ... }: {
+{ self, ... }: {
   flake.nixosModules.herdr = { pkgs, ... }: {
 
     environment.systemPackages = [
-      inputs.herdr.packages.${pkgs.stdenv.hostPlatform.system}.default
+      pkgs.herdr
     ];
 
     home-manager.users.clement.imports = [ self.homeModules.herdr ];

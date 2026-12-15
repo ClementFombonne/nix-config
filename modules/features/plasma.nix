@@ -12,7 +12,7 @@
 
       # Use SDDM only when noctalia-greeter (greetd) is not enabled
       services.displayManager.sddm.enable = lib.mkDefault (
-        !(config.programs.noctalia-greeter.enable or false)
+        !(config.services.displayManager.noctalia-greeter.enable or false)
       );
 
       # Let Plasma manage Qt theming instead of desktop-theme's GNOME/Adwaita overrides

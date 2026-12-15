@@ -1,7 +1,7 @@
 { self, ... }: {
   flake.nixosModules.nvidia-gpu = { pkgs, config, ... }: {
     environment.systemPackages = with pkgs; [
-      nvtopPackages.nvidia
+      nvtop
       vulkan-tools
     ];
     services.xserver.videoDrivers = [ "nvidia" ];
